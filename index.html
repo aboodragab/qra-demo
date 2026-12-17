@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="An interactive portfolio recreation of the QRAFront attendance management application. All records are fictional.">
+  <title>QRA System · Portfolio demo</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/qra.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="demo-banner"><span><strong>Portfolio demo</strong><span class="banner-detail"> · Fictional data · Changes stay in this tab</span></span><button type="button" id="reset-demo">Reset demo</button></div>
+  <section id="login-screen" class="login-screen" aria-label="Demo login">
+    <div class="glow glow-one"></div><div class="glow glow-two"></div><div class="glow glow-three"></div>
+    <div class="login-layout">
+      <div class="login-intro"><div class="login-mark" aria-hidden="true">Q</div><h1>Smart Attendance</h1><p>Modern desktop access for your attendance and student management system.</p><div class="login-chips"><span>Secure Login</span><span>JWT Auth</span><span>Offline Ready</span></div></div>
+      <form id="login-form" class="login-card"><h2>Welcome back</h2><p>Sign in to continue to the control panel</p>
+        <label for="login-username">Username</label><input id="login-username" name="username" value="demo.admin" required autocomplete="off" maxlength="50">
+        <label for="login-password">Password</label><input id="login-password" name="password" type="password" value="Portfolio2026!" required autocomplete="off">
+        <button type="submit">Login</button><p class="login-note">Demo access only. No account required.</p><span class="login-footer">QRA</span>
+      </form>
+    </div>
+  </section>
+  <div id="app-screen" class="app-screen" hidden>
+    <header class="mobile-bar"><button type="button" id="open-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">☰</button><span class="mini-mark">Q</span><strong>QRA System</strong></header>
+    <button type="button" id="menu-shade" class="menu-shade" aria-label="Close navigation" hidden></button>
+    <aside id="sidebar" class="sidebar" aria-label="Application navigation">
+      <div><div class="brand-mark" aria-hidden="true">Q</div><div class="brand-name">QRA System</div><p class="brand-subtitle">Attendance control panel</p></div>
+      <nav><a href="#dashboard">Dashboard</a><a href="#attendance">Attendance Logs</a><a href="#students">Students</a><a href="#settings">Settings</a></nav>
+      <div class="sidebar-footer"><span>Logged in as</span><strong id="session-name">demo.admin</strong><a href="#login" class="logout">Logout</a></div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <dialog id="modal" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">Enable JavaScript to explore this interactive portfolio demo.</p></noscript>
+</body>
+</html>
